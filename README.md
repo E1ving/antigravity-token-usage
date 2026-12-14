@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  A native <strong>Google Antigravity</strong> MCP App plugin for local token usage analytics — featuring a Codex-inspired activity dashboard styled to match Antigravity's native UI. 100% offline, zero telemetry.
+  A native <strong>Google Antigravity</strong> MCP App plugin for local token usage analytics, styled to match Antigravity's native UI. 100% offline, zero telemetry.
 </p>
 
 ![Antigravity Token Usage Preview](./assets/preview.png)

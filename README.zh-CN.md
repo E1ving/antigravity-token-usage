@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  一个原生集成在 <strong>Google Antigravity</strong> 侧边栏的本地 Token 用量统计插件（基于 MCP Apps / SEP-1865），采用 Codex 风格的仪表盘版面与 Antigravity 原生极简深色视觉风格，100% 本地扫描、零网络上传。
+  一个原生集成在 <strong>Google Antigravity</strong> 侧边栏的本地 Token 用量统计插件（基于 MCP Apps / SEP-1865），采用与 Antigravity 原生界面统一的极简视觉风格，100% 本地扫描、零网络上传。
 </p>
 
 ![Antigravity Token Usage Preview](./assets/preview.png)
