@@ -1,0 +1,18 @@
+{
+  "name": "token-usage",
+  "displayName": "Token Usage",
+  "description": "Local token usage analytics dashboard for Antigravity: daily/weekly/cumulative/hourly charts, project & model breakdown, API cost & cache savings estimation (EN/中文).",
+  "version": "2.2.0",
+  "author": {
+    "name": "E1ving",
+    "url": "https://github.com/E1ving"
+  },
+  "homepage": "https://github.com/E1ving/antigravity-token-usage",
+  "repository": "https://github.com/E1ving/antigravity-token-usage",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Token 用量统计面板",
+    "查看我今天和最近一周的 Token 消耗明细",
+    "分析我各个模型的 Token 占比和缓存命中率"
+  ]
+}
