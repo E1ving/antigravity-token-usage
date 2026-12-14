@@ -4,6 +4,8 @@
 
 A native **Google Antigravity** MCP App plugin for local token usage analytics — featuring a Codex-inspired activity dashboard styled to match Antigravity's native UI. 100% offline, zero telemetry.
 
+![Antigravity Token Usage Preview](./assets/preview.png)
+
 ## Features / 核心功能
 
 - **6 项核心指标栏**：累计 Token 数、估算 API 费用（含缓存已省金额）、单日用量峰值、最长任务用时、最长连续天数、当前连续天数
