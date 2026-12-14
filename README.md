@@ -1,23 +1,27 @@
-# Antigravity Token Usage
+<h1 align="center">Antigravity Token Usage</h1>
 
-一个原生集成在 **Google Antigravity** 侧边栏的本地 Token 用量统计插件（基于 MCP Apps / SEP-1865），采用 Codex 风格的仪表盘版面与 Antigravity 原生极简深色视觉风格，100% 本地扫描、零网络上传。
+<p align="center">
+  <a href="./README.zh-CN.md">中</a> / <a href="./README.md"><strong>EN</strong></a>
+</p>
 
-A native **Google Antigravity** MCP App plugin for local token usage analytics — featuring a Codex-inspired activity dashboard styled to match Antigravity's native UI. 100% offline, zero telemetry.
+<p align="center">
+  A native <strong>Google Antigravity</strong> MCP App plugin for local token usage analytics — featuring a Codex-inspired activity dashboard styled to match Antigravity's native UI. 100% offline, zero telemetry.
+</p>
 
 ![Antigravity Token Usage Preview](./assets/preview.png)
 
-## Features / 核心功能
+## Features
 
-- **6 项核心指标栏**：累计 Token 数、估算 API 费用（含缓存已省金额）、单日用量峰值、最长任务用时、最长连续天数、当前连续天数
-- **多维度 Token 活动图**：支持切换 **每天**（年度圆点热力图）、**每周**（26 周柱状图）、**累计总量**（增长曲线）、**24h 节律**（小时分布）
-- **按项目拆解**：自动从会话工具路径归类工作区项目，展示各项目会话数、Token 占比与估算费用
-- **Token 构成与模型分布**：输入 / 缓存命中 / 输出占比条、缓存命中率、各模型消耗与费用明细
-- **最近活跃日期明细 & 一键导出 CSV**：支持 `¥ CNY` / `$ USD` 币种切换与每日明细 CSV 导出
-- **原生体验**：同时支持左侧栏全屏入口（`global`）与对话右侧辅助面板入口（`aux_pane`），自动适配宿主深浅色主题
+- **6 Core KPI Metrics**: Total Tokens, Estimated API Cost (with Cache Savings badge), Peak Day, Longest Session, Longest Streak, and Current Streak
+- **4 Activity Views**: **Daily** (365-day dot heatmap), **Weekly** (26-week bar chart), **Cumulative** (area curve), and **Hourly** (24h rhythm)
+- **By Project**: Automatic workspace attribution from conversation tool paths, with session counts, token share, and estimated cost
+- **Breakdown & Models**: Input / Cached / Output stacked bar, cache hit rate, per-model tier & cost breakdown
+- **Recent Activity & CSV Export**: One-click `EN / 中` language switch, `$ USD / ¥ CNY` currency toggle, and daily CSV export
+- **Native Integration**: Supports both full-page sidebar (`global`) and side pane (`aux_pane`) entrypoints with automatic dark/light theme sync
 
-## Installation / 安装方式
+## Installation
 
-> **前置要求 / Requirement**：已安装 Node.js >= 20（`node --version`）。仓库已预构建 `dist/`，**克隆即可直接生效，无需 `npm install`**。
+> **Requirement**: Node.js >= 20 (`node --version`). Prebuilt `dist/` artifacts are included in the repository — **no `npm install` required**.
 
 ### macOS / Linux
 
@@ -31,33 +35,32 @@ git clone https://github.com/E1ving/antigravity-token-usage.git ~/.gemini/config
 git clone https://github.com/E1ving/antigravity-token-usage.git "$env:USERPROFILE\.gemini\config\plugins\token-usage"
 ```
 
-### 或者使用 Release 压缩包
+### Or Install via Release Zip
 
-1. 从 [Releases](https://github.com/E1ving/antigravity-token-usage/releases) 下载 `antigravity-token-usage-v*.zip`。
-2. 解压到 `~/.gemini/config/plugins/token-usage/`（Windows 为 `C:\Users\<你的用户名>\.gemini\config\plugins\token-usage\`）。
-3. Antigravity 会自动发现插件，左侧栏即会出现 **Token Usage** 入口（若未立即显示，重启一次 Antigravity 即可）。
+1. Download `antigravity-token-usage-v*.zip` from [Releases](https://github.com/E1ving/antigravity-token-usage/releases).
+2. Extract to `~/.gemini/config/plugins/token-usage/` (on Windows: `%USERPROFILE%\.gemini\config\plugins\token-usage\`).
+3. Antigravity automatically discovers the plugin and adds **Token Usage** to the left sidebar (restart Antigravity if it does not appear immediately).
 
-## How It Works / 实现原理
+## How It Works
 
-- 插件通过本地 MCP 服务（`dist/server.mjs`）扫描 `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl`，流式汇总 `input_tokens`、`cache_read_tokens`、`output_tokens`、`model` 与时间戳。
-- 前端界面打包为单个自包含 HTML（`dist/app.html`），通过 `@modelcontextprotocol/ext-apps` 与 Antigravity 宿主通信并同步主题变量，不依赖任何外部 CDN。
-- 所有统计完全在本机完成，**不会向任何外部服务器发送数据**。
+- The local MCP server (`dist/server.mjs`) streams `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` to aggregate `input_tokens`, `cache_read_tokens`, `output_tokens`, `model`, and timestamps.
+- The frontend is bundled into a single self-contained HTML file (`dist/app.html`) communicating with Antigravity via `@modelcontextprotocol/ext-apps` with zero external CDN requests.
+- All processing happens locally on your machine — **no data is ever sent to external servers**.
 
-## Development / 本地开发与构建
+## Development
 
 ```bash
 npm install
-npm run build
+npm run build   # Build dist/server.mjs & dist/app.html
+npm run pack    # Build and generate release/antigravity-token-usage-v*.zip
 ```
 
-构建产物输出至 `dist/server.mjs` 和 `dist/app.html`。
+Set `ANTIGRAVITY_BRAIN_DIR` if you want to point the scanner at a custom transcript directory for testing.
 
-如需自定义扫描目录（例如测试用日志目录），可通过环境变量 `ANTIGRAVITY_BRAIN_DIR` 指定。
+## Notes
 
-## Notes / 说明
-
-- **费用估算**：按 Gemini Developer API 同类档位阶梯价（输入 / 90% 缓存折扣 / 输出）本地估算，仅供参考；订阅套餐用户实际按配额计费。如需调整单价，可修改 `src/stats.mjs` 中的 `getModelPricing`。
-- **项目归类**：基于会话内工具调用的文件路径自动推断，未涉及本地文件的纯对话会归入「通用 / 未归类」。
+- **Cost Estimation**: Estimated locally using Gemini Developer API tier rates (Input / 90% Cache Read discount / Output) for reference only; subscription users are billed by quota. You can customize rates in `getModelPricing` inside `src/stats.mjs`.
+- **Project Attribution**: Inferred automatically from local workspace file paths referenced in each conversation; pure chat conversations without file access are grouped under `General / Uncategorized`.
 
 ## License
 
